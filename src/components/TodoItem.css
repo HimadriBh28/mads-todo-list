@@ -1,0 +1,114 @@
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(30, 30, 40, 0.6);
+  backdrop-filter: blur(5px);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.todo-item:hover {
+  background: rgba(40, 40, 50, 0.8);
+  transform: translateX(4px);
+  border-color: rgba(255, 107, 107, 0.3);
+}
+
+.todo-item.completed {
+  opacity: 0.7;
+}
+
+.todo-item.completed .task-text {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.checkbox-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  transition: transform 0.2s ease;
+}
+
+.checkbox-btn:hover {
+  transform: scale(1.05);
+}
+
+.checked-icon {
+  color: #ff6b6b;
+  stroke-width: 1.5;
+}
+
+.unchecked-icon {
+  color: #666;
+  stroke-width: 1.5;
+}
+
+.task-text {
+  flex: 1;
+  font-size: 1rem;
+  color: #e0e0e0;
+  word-break: break-word;
+}
+
+.edit-input {
+  flex: 1;
+  background: rgba(10, 10, 15, 0.9);
+  border: 1px solid #ff6b6b;
+  border-radius: 12px;
+  padding: 0.5rem 0.8rem;
+  font-size: 1rem;
+  color: #e0e0e0;
+  font-family: inherit;
+}
+
+.edit-input:focus {
+  outline: none;
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  color: #888;
+}
+
+.action-btn:hover {
+  transform: scale(1.1);
+}
+
+.edit-btn:hover {
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+}
+
+.delete-btn:hover {
+  background: rgba(255, 107, 107, 0.2);
+  color: #ff6b6b;
+}
+
+.save-btn:hover {
+  background: rgba(76, 175, 80, 0.2);
+  color: #4caf50;
+}
+
+.cancel-btn:hover {
+  background: rgba(158, 158, 158, 0.2);
+  color: #e0e0e0;
+}
