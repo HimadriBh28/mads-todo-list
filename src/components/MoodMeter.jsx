@@ -1,7 +1,6 @@
 import React from 'react';
 import './MoodMeter.css';
 
-// Import all Mads Mikkelsen images
 import mads1 from '../assets/mads1.jpg';
 import mads2 from '../assets/mads2.jpg';
 import mads3 from '../assets/mads3.jpg';
@@ -12,44 +11,36 @@ import mads6 from '../assets/mads6.jpg';
 function MoodMeter({ completionPercentage, totalTasks, completedCount }) {
   let stage = 0;
   let moodText = "";
-  let moodEmoji = "";
-  let statusMessage = "";
+  let moodDescription = "";
 
   if (totalTasks === 0) {
     stage = 0;
-    moodText = "Waiting for tasks...";
-    moodEmoji = "🕒";
-    statusMessage = "Give me something to do!";
+    moodText = "Awaiting Orders";
+    moodDescription = "Your director is waiting for cues.";
   } else if (completionPercentage === 0) {
     stage = 0;
-    moodText = "Neutral";
-    moodEmoji = "😐";
-    statusMessage = "No tasks done yet. Get to work!";
+    moodText = "Unimpressed";
+    moodDescription = "The performance has yet to begin.";
   } else if (completionPercentage < 25) {
     stage = 1;
-    moodText = "Slightly Interested";
-    moodEmoji = "🙂";
-    statusMessage = "You've started... not bad.";
+    moodText = "Cautiously Observing";
+    moodDescription = "A promising start, but consistency is key.";
   } else if (completionPercentage < 50) {
     stage = 2;
-    moodText = "Getting Warmer";
-    moodEmoji = "😊";
-    statusMessage = "I'm noticing your effort.";
+    moodText: "Taking Notice",
+    moodDescription = "You have his attention now.";
   } else if (completionPercentage < 75) {
     stage = 3;
-    moodText = "Impressed";
-    moodEmoji = "😌";
-    statusMessage = "You're doing great! Keep going.";
+    moodText = "Genuinely Impressed";
+    moodDescription = "Your dedication is admirable.";
   } else if (completionPercentage < 100) {
     stage = 4;
-    moodText = "Almost There";
-    moodEmoji = "🥰";
-    statusMessage = "So close! Just a few more...";
+    moodText = "Deeply Moved";
+    moodDescription = "You're exceeding all expectations.";
   } else {
     stage = 5;
-    moodText = "IN LOVE WITH YOU";
-    moodEmoji = "❤️😍❤️";
-    statusMessage = "You've won my heart completely! 🥹";
+    moodText = "Utterly Captivated";
+    moodDescription = "You've earned his deepest admiration.";
   }
 
   const stageImages = [mads1, mads2, mads3, mads4, mads5, mads6];
@@ -69,16 +60,13 @@ function MoodMeter({ completionPercentage, totalTasks, completedCount }) {
         </div>
         
         <div className="mood-info">
-          <div className="mood-header">
-            <span className="mood-emoji">{moodEmoji}</span>
-            <h3 className="mood-title">{moodText}</h3>
-          </div>
-          <p className="mood-message">{statusMessage}</p>
+          <h3 className="mood-title">{moodText}</h3>
+          <p className="mood-description">{moodDescription}</p>
         </div>
 
         <div className="meter-container">
           <div className="meter-label">
-            <span>Progress to Mads' Heart ❤️</span>
+            <span>Progress</span>
             <span className="meter-percentage">{Math.floor(completionPercentage)}%</span>
           </div>
           <div className="meter-bar-bg">
@@ -90,17 +78,13 @@ function MoodMeter({ completionPercentage, totalTasks, completedCount }) {
             </div>
           </div>
           <div className="task-stats">
-            <span>📋 {completedCount} / {totalTasks} tasks</span>
+            <span>{completedCount} of {totalTasks} tasks completed</span>
           </div>
         </div>
 
         {completionPercentage === 100 && totalTasks > 0 && (
-          <div className="love-explosion">
-            <span>💖</span>
-            <span>✨</span>
-            <span>💘</span>
-            <span>⭐</span>
-            <span>💕</span>
+          <div className="celebration">
+            <div className="celebration-text">Masterpiece Complete</div>
           </div>
         )}
       </div>

@@ -1,23 +1,20 @@
-import React, { useState } from 'react';
+import React from 'react';
 import TodoItem from './TodoItem';
 import './TodoList.css';
 
-function TodoList({ tasks, onToggle, onDelete, onEdit }) {
-  const incompleteTasks = tasks.filter(task => !task.completed);
-  const completedTasks = tasks.filter(task => task.completed);
-  const sortedTasks = [...incompleteTasks, ...completedTasks];
-
+function TodoList({ tasks, onToggle, onDelete, onEdit, onUpdatePriority }) {
   if (tasks.length === 0) return null;
 
   return (
     <div className="todo-list">
-      {sortedTasks.map(task => (
+      {tasks.map(task => (
         <TodoItem
           key={task.id}
           task={task}
           onToggle={onToggle}
           onDelete={onDelete}
           onEdit={onEdit}
+          onUpdatePriority={onUpdatePriority}
         />
       ))}
     </div>

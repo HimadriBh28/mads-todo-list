@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { CheckCircle, Circle, Trash2, Edit2, Save, X } from 'lucide-react';
+import { CheckCircle, Circle, Trash2, Edit2, Save, X, Flag } from 'lucide-react';
 import './TodoItem.css';
 
-function TodoItem({ task, onToggle, onDelete, onEdit }) {
+function TodoItem({ task, onToggle, onDelete, onEdit, onUpdatePriority }) {
   const [isEditing, setIsEditing] = useState(false);
   const [editText, setEditText] = useState(task.text);
 
@@ -26,13 +26,25 @@ function TodoItem({ task, onToggle, onDelete, onEdit }) {
     }
   };
 
+  const priorityColors = {
+    high: '#ff6b6b',
+    medium: '#ffa502',
+    low: '#4caf50'
+  };
+
+  const priorityLabels = {
+    high: 'High',
+    medium: 'Medium',
+    low: 'Low'
+  };
+
   return (
-    <div className={`todo-item ${task.completed ? 'completed' : ''}`}>
+    <div className={`todo-item priority-${task.priority} ${task.completed ? 'completed' : ''}`}>
       <button className="checkbox-btn" onClick={() => onToggle(task.id)}>
         {task.completed ? (
-          <CheckCircle size={22} className="checked-icon" />
+          <CheckCircle size={20} className="checked-icon" />
         ) : (
-          <Circle size={22} className="unchecked-icon" />
+          <Circle size={20} className="unchecked-icon" />
         )}
       </button>
       
@@ -46,26 +58,38 @@ function TodoItem({ task, onToggle, onDelete, onEdit }) {
           autoFocus
         />
       ) : (
-        <span className="task-text">{task.text}</span>
+        <>
+          <span className="task-text">{task.text}</span>
+          <select 
+            className="priority-badge"
+            value={task.priority}
+            onChange={(e) => onUpdatePriority(task.id, e.target.value)}
+            style={{ borderColor: priorityColors[task.priority] }}
+          >
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </>
       )}
       
       <div className="task-actions">
         {!isEditing ? (
           <>
             <button className="action-btn edit-btn" onClick={() => setIsEditing(true)}>
-              <Edit2 size={18} />
+              <Edit2 size={16} />
             </button>
             <button className="action-btn delete-btn" onClick={() => onDelete(task.id)}>
-              <Trash2 size={18} />
+              <Trash2 size={16} />
             </button>
           </>
         ) : (
           <>
             <button className="action-btn save-btn" onClick={handleSave}>
-              <Save size={18} />
+              <Save size={16} />
             </button>
             <button className="action-btn cancel-btn" onClick={handleCancel}>
-              <X size={18} />
+              <X size={16} />
             </button>
           </>
         )}

@@ -34,8 +34,14 @@ body {
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
 header {
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 h1 {
@@ -47,7 +53,7 @@ h1 {
   background-clip: text;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.25rem;
 }
 
 .title-icon {
@@ -57,18 +63,92 @@ h1 {
 }
 
 .title-sub {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 400;
   color: #888;
   -webkit-text-fill-color: initial;
   background: none;
+  letter-spacing: 0.5px;
+}
+
+.controls-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-wrap: wrap;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 0.5rem;
+  background: rgba(10, 10, 15, 0.5);
+  padding: 0.25rem;
+  border-radius: 12px;
+}
+
+.filter-btn {
+  background: transparent;
+  border: none;
+  padding: 0.5rem 1rem;
+  color: #aaa;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.filter-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.filter-btn.active {
+  background: #ff6b6b;
+  color: white;
+}
+
+.sort-select select {
+  background: rgba(10, 10, 15, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  color: #e0e0e0;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sort-select select:focus {
+  outline: none;
+  border-color: #ff6b6b;
+}
+
+.clear-btn {
+  background: rgba(255, 107, 107, 0.15);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  color: #ff6b6b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.clear-btn:hover {
+  background: rgba(255, 107, 107, 0.25);
+  border-color: #ff6b6b;
 }
 
 .empty-state {
   text-align: center;
   padding: 3rem;
   color: #666;
-  font-size: 1.1rem;
+  font-size: 0.95rem;
+  font-style: italic;
 }
 
 ::-webkit-scrollbar {
@@ -100,5 +180,13 @@ h1 {
   
   h1 {
     font-size: 1.8rem;
+  }
+  
+  .controls-bar {
+    flex-direction: column;
+  }
+  
+  .filter-buttons {
+    justify-content: center;
   }
 }

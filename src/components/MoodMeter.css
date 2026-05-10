@@ -6,8 +6,8 @@
 .mood-card {
   background: rgba(20, 20, 30, 0.8);
   backdrop-filter: blur(10px);
-  border-radius: 28px;
-  padding: 1.8rem;
+  border-radius: 24px;
+  padding: 1.5rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   transition: all 0.3s ease;
@@ -17,9 +17,9 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: 20px;
+  border-radius: 16px;
   overflow: hidden;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
@@ -31,7 +31,7 @@
 }
 
 .photo-frame:hover .mads-photo {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 .glow-effect {
@@ -40,41 +40,30 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: radial-gradient(circle at center, transparent 60%, rgba(255, 107, 107, 0.2));
+  background: radial-gradient(circle at center, transparent 60%, rgba(255, 107, 107, 0.15));
   pointer-events: none;
 }
 
 .mood-info {
   text-align: center;
-  margin-bottom: 1.5rem;
-}
-
-.mood-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-bottom: 0.5rem;
-}
-
-.mood-emoji {
-  font-size: 2rem;
-  animation: pulse 2s ease infinite;
+  margin-bottom: 1.25rem;
 }
 
 .mood-title {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 700;
   background: linear-gradient(135deg, #ff6b6b, #ffa502);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  margin-bottom: 0.35rem;
 }
 
-.mood-message {
+.mood-description {
   color: #aaa;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-style: italic;
+  line-height: 1.4;
 }
 
 .meter-container {
@@ -84,9 +73,11 @@
 .meter-label {
   display: flex;
   justify-content: space-between;
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   color: #bbb;
   margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .meter-percentage {
@@ -97,7 +88,7 @@
 .meter-bar-bg {
   background: rgba(255, 255, 255, 0.1);
   border-radius: 20px;
-  height: 12px;
+  height: 6px;
   overflow: hidden;
   margin-bottom: 0.75rem;
 }
@@ -116,46 +107,42 @@
   right: 0;
   bottom: 0;
   width: 20px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4));
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3));
   filter: blur(2px);
 }
 
 .task-stats {
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.7rem;
   color: #888;
+  letter-spacing: 0.3px;
 }
 
-.love-explosion {
-  position: absolute;
-  bottom: 1rem;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  animation: float 1s ease infinite;
-  pointer-events: none;
+.celebration {
+  margin-top: 1rem;
+  text-align: center;
+  animation: fadeInUp 0.6s ease;
 }
 
-.love-explosion span {
-  font-size: 1.2rem;
-  animation: sparkle 0.8s ease infinite alternate;
+.celebration-text {
+  background: linear-gradient(135deg, #ff6b6b, #ffa502);
+  padding: 0.5rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: white;
+  letter-spacing: 1px;
 }
 
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-
-@keyframes sparkle {
-  from { opacity: 0.5; transform: translateY(0); }
-  to { opacity: 1; transform: translateY(-5px); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 900px) {

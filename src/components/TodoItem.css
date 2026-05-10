@@ -1,23 +1,34 @@
 .todo-item {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
   background: rgba(30, 30, 40, 0.6);
   backdrop-filter: blur(5px);
-  border-radius: 16px;
-  padding: 1rem 1.2rem;
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
   transition: all 0.3s ease;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-left: 3px solid transparent;
+}
+
+.todo-item.priority-high {
+  border-left-color: #ff6b6b;
+}
+
+.todo-item.priority-medium {
+  border-left-color: #ffa502;
+}
+
+.todo-item.priority-low {
+  border-left-color: #4caf50;
 }
 
 .todo-item:hover {
   background: rgba(40, 40, 50, 0.8);
   transform: translateX(4px);
-  border-color: rgba(255, 107, 107, 0.3);
 }
 
 .todo-item.completed {
-  opacity: 0.7;
+  opacity: 0.6;
 }
 
 .todo-item.completed .task-text {
@@ -51,18 +62,34 @@
 
 .task-text {
   flex: 1;
-  font-size: 1rem;
+  font-size: 0.9rem;
   color: #e0e0e0;
   word-break: break-word;
+}
+
+.priority-badge {
+  background: rgba(10, 10, 15, 0.8);
+  border: 1px solid;
+  border-radius: 20px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  color: #e0e0e0;
+}
+
+.priority-badge:focus {
+  outline: none;
 }
 
 .edit-input {
   flex: 1;
   background: rgba(10, 10, 15, 0.9);
   border: 1px solid #ff6b6b;
-  border-radius: 12px;
-  padding: 0.5rem 0.8rem;
-  font-size: 1rem;
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.9rem;
   color: #e0e0e0;
   font-family: inherit;
 }
@@ -73,7 +100,7 @@
 
 .task-actions {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.35rem;
 }
 
 .action-btn {
@@ -83,8 +110,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.4rem;
-  border-radius: 8px;
+  padding: 0.35rem;
+  border-radius: 6px;
   transition: all 0.2s ease;
   color: #888;
 }
@@ -111,4 +138,18 @@
 .cancel-btn:hover {
   background: rgba(158, 158, 158, 0.2);
   color: #e0e0e0;
+}
+
+@media (max-width: 600px) {
+  .todo-item {
+    flex-wrap: wrap;
+  }
+  
+  .priority-badge {
+    order: 3;
+  }
+  
+  .task-actions {
+    order: 4;
+  }
 }
