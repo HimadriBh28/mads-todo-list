@@ -1,7 +1,7 @@
 import React from 'react';
 import './MoodMeter.css';
 
-// Default images (will be replaced by user's if available)
+// Default images
 import defaultMads1 from '../assets/mads1.jpg';
 import defaultMads2 from '../assets/mads2.jpg';
 import defaultMads3 from '../assets/mads3.jpg';
@@ -44,13 +44,22 @@ function MoodMeter({ completionPercentage, totalTasks, completedCount, character
     moodDescription = "You've earned their deepest admiration.";
   }
 
-  // Get the appropriate image based on whether user has custom photos
+  // Get the appropriate image
   let currentImage;
-  if (characterConfig && characterConfig.photos) {
-    currentImage = characterConfig.photos[`stage${stage}`];
-  } else {
-    const defaultImages = [defaultMads1, defaultMads2, defaultMads3, defaultMads4, defaultMads5, defaultMads6];
+  const defaultImages = [defaultMads1, defaultMads2, defaultMads3, defaultMads4, defaultMads5, defaultMads6];
+  
+  if (characterConfig && characterConfig.photos && characterConfig.photos[stage]) {
+    // Use custom uploaded photo
+    currentImage = characterConfig.photos[stage];
+    console.log(`Using custom photo for stage ${stage}`);
+  } else if (characterConfig && characterConfig.isDefault) {
+    // Use default Mads photos
     currentImage = defaultImages[stage];
+    console.log(`Using default Mads photo for stage ${stage}`);
+  } else {
+    // Fallback to default
+    currentImage = defaultImages[stage];
+    console.log(`Using fallback photo for stage ${stage}`);
   }
 
   const fillPercentage = completionPercentage;
@@ -64,6 +73,10 @@ function MoodMeter({ completionPercentage, totalTasks, completedCount, character
             src={currentImage} 
             alt={`${characterName} - ${moodText}`} 
             className="mads-photo"
+            onError={(e) => {
+              console.error(`Failed to load image for stage ${stage}`);
+              e.target.src = defaultImages[stage];
+            }}
           />
           <div className="glow-effect"></div>
         </div>

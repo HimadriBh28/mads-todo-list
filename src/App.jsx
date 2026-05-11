@@ -21,10 +21,19 @@ function App() {
   useEffect(() => {
     // Check if character config exists
     const savedConfig = localStorage.getItem('character-config');
+    console.log('Loaded config from localStorage:', savedConfig);
+    
     if (!savedConfig) {
       setShowSetup(true);
     } else {
-      setCharacterConfig(JSON.parse(savedConfig));
+      try {
+        const parsedConfig = JSON.parse(savedConfig);
+        console.log('Parsed config:', parsedConfig);
+        setCharacterConfig(parsedConfig);
+      } catch (error) {
+        console.error('Error parsing config:', error);
+        setShowSetup(true);
+      }
     }
   }, []);
 
@@ -109,6 +118,7 @@ function App() {
 
   if (showSetup) {
     return <SetupWizard onComplete={(config) => {
+      console.log('Setup complete with config:', config);
       setCharacterConfig(config);
       setShowSetup(false);
     }} />;
