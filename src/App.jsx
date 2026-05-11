@@ -4,6 +4,7 @@ import TodoList from './components/TodoList';
 import MoodMeter from './components/MoodMeter';
 import Stats from './components/Stats';
 import MotivationalQuote from './components/MotivationalQuote';
+import SetupWizard from './components/SetupWizard';
 import './App.css';
 
 function App() {
@@ -12,8 +13,20 @@ function App() {
     return saved ? JSON.parse(saved) : [];
   });
   
-  const [filter, setFilter] = useState('all'); // all, active, completed
-  const [sortBy, setSortBy] = useState('date'); // date, priority, alphabet
+  const [characterConfig, setCharacterConfig] = useState(null);
+  const [showSetup, setShowSetup] = useState(false);
+  const [filter, setFilter] = useState('all');
+  const [sortBy, setSortBy] = useState('date');
+
+  useEffect(() => {
+    // Check if character config exists
+    const savedConfig = localStorage.getItem('character-config');
+    if (!savedConfig) {
+      setShowSetup(true);
+    } else {
+      setCharacterConfig(JSON.parse(savedConfig));
+    }
+  }, []);
 
   const completedCount = tasks.filter(task => task.completed).length;
   const totalTasks = tasks.length;
@@ -65,7 +78,12 @@ function App() {
     setTasks(tasks.filter(task => !task.completed));
   };
 
-  // Filter tasks
+  const resetCharacter = () => {
+    localStorage.removeItem('character-config');
+    localStorage.removeItem('mads-tasks');
+    window.location.reload();
+  };
+
   const getFilteredTasks = () => {
     let filtered = [...tasks];
     
@@ -75,7 +93,6 @@ function App() {
       filtered = filtered.filter(task => task.completed);
     }
     
-    // Sort tasks
     if (sortBy === 'date') {
       filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     } else if (sortBy === 'priority') {
@@ -90,6 +107,13 @@ function App() {
 
   const filteredTasks = getFilteredTasks();
 
+  if (showSetup) {
+    return <SetupWizard onComplete={(config) => {
+      setCharacterConfig(config);
+      setShowSetup(false);
+    }} />;
+  }
+
   return (
     <div className="app">
       <div className="container">
@@ -97,9 +121,12 @@ function App() {
           <header>
             <h1>
               <span className="title-icon">🎬</span>
-              Mads Mikkelsen
-              <span className="title-sub">Complete his tasks to win his admiration</span>
+              {characterConfig?.characterName || 'Mads Mikkelsen'}
+              <span className="title-sub">Complete tasks to win admiration</span>
             </h1>
+            <button onClick={resetCharacter} className="reset-btn">
+              Switch Character
+            </button>
           </header>
           
           <MotivationalQuote completionPercentage={completionPercentage} />
@@ -162,7 +189,8 @@ function App() {
           <MoodMeter 
             completionPercentage={completionPercentage} 
             totalTasks={totalTasks} 
-            completedCount={completedCount} 
+            completedCount={completedCount}
+            characterConfig={characterConfig}
           />
           <Stats 
             tasks={tasks}

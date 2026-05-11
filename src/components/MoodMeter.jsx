@@ -1,14 +1,15 @@
 import React from 'react';
 import './MoodMeter.css';
 
-import mads1 from '../assets/mads1.jpg';
-import mads2 from '../assets/mads2.jpg';
-import mads3 from '../assets/mads3.jpg';
-import mads4 from '../assets/mads4.jpg';
-import mads5 from '../assets/mads5.jpg';
-import mads6 from '../assets/mads6.jpg';
+// Default images (will be replaced by user's if available)
+import defaultMads1 from '../assets/mads1.jpg';
+import defaultMads2 from '../assets/mads2.jpg';
+import defaultMads3 from '../assets/mads3.jpg';
+import defaultMads4 from '../assets/mads4.jpg';
+import defaultMads5 from '../assets/mads5.jpg';
+import defaultMads6 from '../assets/mads6.jpg';
 
-function MoodMeter({ completionPercentage, totalTasks, completedCount }) {
+function MoodMeter({ completionPercentage, totalTasks, completedCount, characterConfig }) {
   let stage = 0;
   let moodText = "";
   let moodDescription = "";
@@ -16,19 +17,19 @@ function MoodMeter({ completionPercentage, totalTasks, completedCount }) {
   if (totalTasks === 0) {
     stage = 0;
     moodText = "Awaiting Orders";
-    moodDescription = "Your director is waiting for cues.";
+    moodDescription = "Waiting for you to begin.";
   } else if (completionPercentage === 0) {
     stage = 0;
     moodText = "Unimpressed";
-    moodDescription = "The performance has yet to begin.";
+    moodDescription = "The journey hasn't started yet.";
   } else if (completionPercentage < 25) {
     stage = 1;
     moodText = "Cautiously Observing";
     moodDescription = "A promising start, but consistency is key.";
   } else if (completionPercentage < 50) {
     stage = 2;
-    moodText: "Taking Notice",
-    moodDescription = "You have his attention now.";
+    moodText = "Taking Notice";
+    moodDescription = "You have their attention now.";
   } else if (completionPercentage < 75) {
     stage = 3;
     moodText = "Genuinely Impressed";
@@ -40,12 +41,20 @@ function MoodMeter({ completionPercentage, totalTasks, completedCount }) {
   } else {
     stage = 5;
     moodText = "Utterly Captivated";
-    moodDescription = "You've earned his deepest admiration.";
+    moodDescription = "You've earned their deepest admiration.";
   }
 
-  const stageImages = [mads1, mads2, mads3, mads4, mads5, mads6];
-  const currentImage = stageImages[stage];
+  // Get the appropriate image based on whether user has custom photos
+  let currentImage;
+  if (characterConfig && characterConfig.photos) {
+    currentImage = characterConfig.photos[`stage${stage}`];
+  } else {
+    const defaultImages = [defaultMads1, defaultMads2, defaultMads3, defaultMads4, defaultMads5, defaultMads6];
+    currentImage = defaultImages[stage];
+  }
+
   const fillPercentage = completionPercentage;
+  const characterName = characterConfig?.characterName || 'Mads Mikkelsen';
 
   return (
     <div className="mood-meter">
@@ -53,7 +62,7 @@ function MoodMeter({ completionPercentage, totalTasks, completedCount }) {
         <div className="photo-frame">
           <img 
             src={currentImage} 
-            alt={`Mads Mikkelsen - ${moodText}`} 
+            alt={`${characterName} - ${moodText}`} 
             className="mads-photo"
           />
           <div className="glow-effect"></div>
@@ -66,7 +75,7 @@ function MoodMeter({ completionPercentage, totalTasks, completedCount }) {
 
         <div className="meter-container">
           <div className="meter-label">
-            <span>Progress</span>
+            <span>Progress to {characterName}'s Heart</span>
             <span className="meter-percentage">{Math.floor(completionPercentage)}%</span>
           </div>
           <div className="meter-bar-bg">
